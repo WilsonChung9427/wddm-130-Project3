@@ -1,0 +1,27 @@
+<%-include('layouts/header.ejs')-%>
+<%-include('layouts/nav.ejs')-%>
+
+<main>
+
+    <% if (typeof webdata != 'undefined'){ %>
+
+        <%- webdata.content %>
+
+    <% } else { %>
+
+        <div class="welcome">
+            <h1>Welcome to My CMS</h1>
+            <p>Create and manage your own blog pages easily.</p>
+
+            <% if (!loggedIn) { %>
+                <a href="/login" class="btn">Sign In</a>
+            <% } else { %>
+                <a href="/addpage" class="btn">Create Your First Page</a>
+            <% } %>
+        </div>
+
+    <% } %>
+
+</main>
+
+<%-include('layouts/footer.ejs')-%>

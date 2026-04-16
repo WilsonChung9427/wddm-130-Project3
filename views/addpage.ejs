@@ -1,0 +1,22 @@
+<%-include('layouts/header.ejs')-%>
+<%-include('layouts/nav.ejs')-%>
+<main>
+    <form action="/addpage" method="post">
+        <div>
+            <label>PageName: </label>
+            <input type="text" name="name"/>
+        </div>
+        <div>
+            <label>Web Content: </label>
+            
+            <textarea name="content" id="mytextarea"></textarea>
+        </div>
+        <div>
+            <input type="submit" value="Submit"/>
+            <input type="reset" value="Reset"/>
+            
+        </div>
+    </form>
+
+</main>
+<%-include('layouts/footer.ejs')-%>

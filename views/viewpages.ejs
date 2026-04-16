@@ -1,0 +1,28 @@
+<%-include('layouts/header.ejs')-%>
+<%-include('layouts/nav.ejs')-%>
+
+<main>
+    <h1>All Pages</h1>
+
+    <table border="1">
+        <tr>
+            <th>Name</th>
+            <th>Content</th>
+            <th>Actions</th>
+        </tr>
+
+        <% pages.forEach(page => { %>
+            <tr>
+                <td><%= page.name %></td>
+                <td><%- page.content %></td>
+                <td>
+                    <a href="/edit/<%= page._id %>">Edit</a>
+                    <a href="/delete/<%= page._id %>" onclick="return confirm('Delete this page?')">Delete</a>
+                </td>
+            </tr>
+        <% }) %>
+
+    </table>
+</main>
+
+<%-include('layouts/footer.ejs')-%>

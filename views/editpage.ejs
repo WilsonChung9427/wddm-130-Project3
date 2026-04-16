@@ -1,0 +1,22 @@
+<%-include('layouts/header.ejs')-%>
+<%-include('layouts/nav.ejs')-%>
+
+<main>
+    <h2>Edit Page</h2>
+
+    <form method="POST" action="/edit/<%= page._id %>">
+        <div>
+            <label>Page Name:</label>
+            <input type="text" name="name" value="<%= page.name %>"/>
+        </div>
+
+        <div>
+            <label>Content:</label>
+            <textarea name="content"><%= page.content %></textarea>
+        </div>
+
+        <button type="submit">Update</button>
+    </form>
+</main>
+
+<%-include('layouts/footer.ejs')-%>
